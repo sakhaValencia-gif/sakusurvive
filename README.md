@@ -44,5 +44,4 @@ Data tersimpan otomatis di `data/sakusurvive.json`. Kalau file itu rusak, aplika
 - Alokasi anggaran: (saldo - dana cadangan) dibagi ke kategori tidak wajib sesuai porsi riwayat, atau rata jika belum ada riwayat.
 
 ## Penggunaan AI
-
-Draf kode awal dibuat dengan bantuan Claude (Anthropic). Catat bagian yang kalian ubah atau tulis sendiri di sini sebelum dikumpulkan.
+digunakan unutk brainstorming
