@@ -4,18 +4,15 @@ from dataclasses import dataclass
 from .errors import InputTidakValidError
 from .model import cek_angka, format_rupiah
 
-
 @dataclass
 class Saran:
     judul: str
     alasan: str
 
-
 class Rekomendasi(ABC):
     @abstractmethod
     def evaluasi(self):
         pass
-
 
 class MasakVsBeli(Rekomendasi):
     def __init__(self, biaya_bahan, porsi, harga_beli, biaya_tambahan=0):
@@ -37,7 +34,6 @@ class MasakVsBeli(Rekomendasi):
                          f"Harga beli {format_rupiah(self.__harga_beli)} lebih murah "
                          f"{format_rupiah(-selisih)} daripada biaya masak {format_rupiah(biaya_masak)} per porsi.")
         return Saran("Biayanya sama", f"Keduanya {format_rupiah(biaya_masak)} per porsi.")
-
 
 class EvaluasiPembelian(Rekomendasi):
     def __init__(self, harga, diskon_persen, hasil_prediksi, dana_cadangan):
@@ -61,7 +57,6 @@ class EvaluasiPembelian(Rekomendasi):
                          keterangan + f" Dana cadangan ({format_rupiah(self.__dana_cadangan)}) akan terpakai.")
         return Saran("Jangan dibeli sekarang", keterangan + " Saldo diperkirakan minus.")
 
-
 class AlokasiAnggaran(Rekomendasi):
     def __init__(self, dana, riwayat, daftar_kategori):
         self.__dana = dana
@@ -73,7 +68,6 @@ class AlokasiAnggaran(Rekomendasi):
         for nama in self.__daftar_kategori:
             dasar[nama] = self.__riwayat.get(nama, 0)
 
-        # Kalau belum ada riwayat, semua kategori dapat bagian sama.
         if sum(dasar.values()) == 0:
             for nama in dasar:
                 dasar[nama] = 1
@@ -83,7 +77,6 @@ class AlokasiAnggaran(Rekomendasi):
         for nama, nilai in dasar.items():
             pembagian[nama] = self.__dana * nilai // total
 
-        # Sisa pembulatan masuk ke kategori dengan porsi terbesar.
         terbesar = max(dasar, key=dasar.get)
         pembagian[terbesar] += self.__dana - sum(pembagian.values())
         return pembagian
