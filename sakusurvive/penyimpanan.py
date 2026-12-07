@@ -7,7 +7,6 @@ from pathlib import Path
 from .errors import DataRusakError, SakuSurviveError
 from .model import Dompet, Kategori, PeriodeAnggaran, buat_transaksi
 
-
 class PenyimpananData(ABC):
     @abstractmethod
     def simpan(self, dompet):
@@ -16,7 +15,6 @@ class PenyimpananData(ABC):
     @abstractmethod
     def muat(self):
         pass
-
 
 class PenyimpananJSON(PenyimpananData):
     def __init__(self, path):
@@ -69,11 +67,9 @@ class PenyimpananJSON(PenyimpananData):
         except (ValueError, KeyError, TypeError, SakuSurviveError):
             raise DataRusakError(f"File {self.__path.name} rusak atau formatnya tidak sesuai.")
 
-
 class EksporCSV:
     def ekspor(self, dompet, path):
         try:
-            # utf-8-sig supaya file langsung terbaca rapi di Excel.
             with open(path, "w", newline="", encoding="utf-8-sig") as file:
                 writer = csv.writer(file)
                 writer.writerow(["tanggal", "jenis", "kategori", "jumlah", "catatan"])
