@@ -6,7 +6,6 @@ from sakusurvive.model import Dompet, Kategori, Pemasukan, Pengeluaran, PeriodeA
 
 MAKAN = Kategori("Makan")
 
-
 class TestModel(unittest.TestCase):
     def setUp(self):
         self.periode = PeriodeAnggaran(date(2026, 12, 1), date(2026, 12, 31), 1_000_000, 100_000)
