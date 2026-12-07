@@ -5,7 +5,6 @@ from dataclasses import dataclass
 from .errors import InputTidakValidError
 from .model import Kategori, Pemasukan, Pengeluaran, cek_angka
 
-
 class AnalisisPengeluaran:
     def total_per_kategori(self, dompet):
         hasil = {}
@@ -13,7 +12,6 @@ class AnalisisPengeluaran:
             if isinstance(transaksi, Pengeluaran):
                 nama = transaksi.kategori.nama
                 hasil[nama] = hasil.get(nama, 0) + transaksi.jumlah
-        # Diurutkan dari pengeluaran terbesar.
         return dict(sorted(hasil.items(), key=lambda item: item[1], reverse=True))
 
     def persentase_per_kategori(self, dompet):
@@ -25,7 +23,6 @@ class AnalisisPengeluaran:
         return hasil
 
     def total_harian(self, dompet, sampai_tanggal):
-        # Pengeluaran wajib tidak dihitung karena sudah ditutup dana cadangan.
         periode = dompet.periode
         jumlah_hari = periode.hari_berjalan(sampai_tanggal)
         harian = [0] * jumlah_hari
@@ -36,14 +33,12 @@ class AnalisisPengeluaran:
                     harian[hari_ke] += transaksi.jumlah
         return harian
 
-
 class MetodePrediksi(ABC):
     nama = ""
 
     @abstractmethod
     def rata_harian(self, data_harian):
         pass
-
 
 class RataRata(MetodePrediksi):
     nama = "Rata-rata"
@@ -52,7 +47,6 @@ class RataRata(MetodePrediksi):
         if len(data_harian) == 0:
             return 0
         return sum(data_harian) / len(data_harian)
-
 
 class RataRataBerbobot(MetodePrediksi):
     nama = "Rata-rata berbobot"
@@ -67,7 +61,6 @@ class RataRataBerbobot(MetodePrediksi):
         return self.__jendela
 
     def rata_harian(self, data_harian):
-        # Hanya beberapa hari terakhir, hari terbaru bobotnya paling besar.
         data = data_harian[-self.__jendela:]
         if len(data) == 0:
             return 0
@@ -79,7 +72,6 @@ class RataRataBerbobot(MetodePrediksi):
             total_bobot += bobot
         return total / total_bobot
 
-
 @dataclass
 class HasilPrediksi:
     saldo_sekarang: int
@@ -89,7 +81,6 @@ class HasilPrediksi:
     batas_harian: int
     status: str
     metode: str
-
 
 class Prediktor:
     def __init__(self, metode, analisis):
@@ -129,7 +120,6 @@ class Prediktor:
             return "Waspada"
         return "Aman"
 
-
 class SimulasiSkenario:
     def __init__(self, prediktor):
         self.__prediktor = prediktor
@@ -142,11 +132,9 @@ class SimulasiSkenario:
 
         sebelum = self.__prediktor.prediksi(dompet, tanggal)
 
-        # Simulasi memakai salinan supaya data asli tidak ikut berubah.
         salinan = copy.deepcopy(dompet)
         hari = dompet.periode.tanggal_acuan(tanggal)
         if beli > 0:
-            # Kategori wajib dipakai agar pembelian sekali tidak menaikkan rata-rata harian.
             salinan.tambah(Pengeluaran(beli, hari, Kategori("Pembelian sekali", True)))
         if pemasukan > 0:
             salinan.tambah(Pemasukan(pemasukan, hari, Kategori("Pemasukan")))
