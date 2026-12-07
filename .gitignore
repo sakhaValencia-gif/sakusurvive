@@ -1,10 +1,7 @@
-# File buatan Python
 __pycache__/
 *.pyc
 
-# Data keuangan pengguna, dibuat otomatis saat aplikasi dijalankan
 data/
 
-# Lingkungan virtual
 .venv/
 venv/
