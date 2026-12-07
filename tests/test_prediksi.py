@@ -12,7 +12,6 @@ AMAN, WASPADA, KRITIS = "Aman", "Waspada", "Kritis"
 MAKAN = Kategori("Makan")
 KOS = Kategori("Sewa/Kos", wajib=True)
 
-
 def buat_dompet():
     periode = PeriodeAnggaran(date(2026, 12, 1), date(2026, 12, 10), 1_000_000, 100_000)
     dompet = Dompet(periode)
@@ -21,22 +20,18 @@ def buat_dompet():
     dompet.tambah(Pengeluaran(500_000, date(2026, 12, 2), KOS))
     return dompet
 
-
 class TestMetode(unittest.TestCase):
     def test_rata_rata(self):
         self.assertEqual(RataRata().rata_harian([10, 20, 30]), 20)
         self.assertEqual(RataRata().rata_harian([]), 0)
 
     def test_rata_rata_berbobot(self):
-        # (10x1 + 20x2 + 30x3) / 6 = 23.33
         self.assertAlmostEqual(RataRataBerbobot().rata_harian([10, 20, 30]), 140 / 6)
-        # Hanya 2 hari terakhir: (20x1 + 30x2) / 3
         self.assertAlmostEqual(RataRataBerbobot(2).rata_harian([10, 20, 30]), 80 / 3)
 
     def test_jendela_tidak_valid(self):
         with self.assertRaises(InputTidakValidError):
             RataRataBerbobot(0)
-
 
 class TestPrediktor(unittest.TestCase):
     def setUp(self):
@@ -49,7 +44,6 @@ class TestPrediktor(unittest.TestCase):
 
     def test_prediksi(self):
         hasil = self.prediktor.prediksi(self.dompet, date(2026, 12, 4))
-        # saldo 420.000, rata 80.000/4 = 20.000, sisa 7 hari
         self.assertEqual(hasil.saldo_sekarang, 420_000)
         self.assertEqual(hasil.sisa_hari, 7)
         self.assertEqual(hasil.saldo_akhir, 280_000)
@@ -66,7 +60,6 @@ class TestPrediktor(unittest.TestCase):
         self.assertEqual(self.prediktor.prediksi(self.dompet, date(2026, 12, 4)).metode,
                          "Rata-rata berbobot")
 
-
 class TestSimulasi(unittest.TestCase):
     def test_simulasi_tidak_mengubah_data_asli(self):
         dompet = buat_dompet()
@@ -81,7 +74,6 @@ class TestSimulasi(unittest.TestCase):
         simulasi = SimulasiSkenario(Prediktor(RataRata(), AnalisisPengeluaran()))
         sebelum, sesudah = simulasi.simulasikan(dompet, date(2026, 12, 4), hemat_persen=50)
         self.assertAlmostEqual(sesudah.rata_harian, sebelum.rata_harian / 2)
-
 
 if __name__ == "__main__":
     unittest.main()
