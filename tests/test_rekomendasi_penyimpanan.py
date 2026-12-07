@@ -10,10 +10,8 @@ from sakusurvive.penyimpanan import EksporCSV, PenyimpananJSON
 from sakusurvive.prediksi import HasilPrediksi
 from sakusurvive.rekomendasi import AlokasiAnggaran, EvaluasiPembelian, MasakVsBeli
 
-
 def prediksi(saldo_akhir):
     return HasilPrediksi(0, 0, 0, saldo_akhir, 0, "Aman", "Rata-rata")
-
 
 class TestRekomendasi(unittest.TestCase):
     def test_masak_vs_beli(self):
@@ -23,7 +21,7 @@ class TestRekomendasi(unittest.TestCase):
             MasakVsBeli(30_000, 0, 15_000)
 
     def test_evaluasi_pembelian(self):
-        # harga akhir 80.000
+        #harga akhir 80.000
         self.assertEqual(EvaluasiPembelian(100_000, 20, prediksi(300_000), 100_000).evaluasi().judul,
                          "Layak dibeli")
         self.assertEqual(EvaluasiPembelian(100_000, 20, prediksi(150_000), 100_000).evaluasi().judul,
@@ -38,7 +36,6 @@ class TestRekomendasi(unittest.TestCase):
     def test_alokasi_rata_tanpa_riwayat(self):
         pembagian = AlokasiAnggaran(100, {}, ["A", "B", "C"]).hitung_pembagian()
         self.assertEqual(sum(pembagian.values()), 100)
-
 
 class TestPenyimpanan(unittest.TestCase):
     def setUp(self):
@@ -74,7 +71,6 @@ class TestPenyimpanan(unittest.TestCase):
             baris = list(csv.reader(f))
         self.assertEqual(baris[0], ["tanggal", "jenis", "kategori", "jumlah", "catatan"])
         self.assertEqual(len(baris), 3)
-
 
 if __name__ == "__main__":
     unittest.main()
