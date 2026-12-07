@@ -8,14 +8,12 @@ from sakusurvive.prediksi import AnalisisPengeluaran, Prediktor, RataRata
 
 FILE_DATA = Path(__file__).parent / "data" / "sakusurvive.json"
 
-
 def main():
     penyimpanan = PenyimpananJSON(FILE_DATA)
     pesan_error = None
     try:
         dompet = penyimpanan.muat()
     except DataRusakError as e:
-        # File rusak dipindah dulu supaya tidak tertimpa data baru.
         cadangan = FILE_DATA.with_name("sakusurvive_rusak.json")
         FILE_DATA.replace(cadangan)
         dompet = None
@@ -26,7 +24,6 @@ def main():
     if pesan_error:
         app.after(100, lambda: messagebox.showwarning("Data rusak", pesan_error, parent=app))
     app.mainloop()
-
 
 if __name__ == "__main__":
     main()
