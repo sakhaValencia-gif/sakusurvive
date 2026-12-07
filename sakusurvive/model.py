@@ -6,17 +6,14 @@ from .errors import InputTidakValidError
 
 NAMA_BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
 
-
 def format_rupiah(angka):
     teks = f"{abs(round(angka)):,}".replace(",", ".")
     if angka < 0:
         return "-Rp" + teks
     return "Rp" + teks
 
-
 def format_tanggal(tanggal):
     return f"{tanggal.day:02d} {NAMA_BULAN[tanggal.month - 1]} {tanggal.year}"
-
 
 def cek_angka(nilai, nama, boleh_nol=False):
     if type(nilai) is not int:
@@ -27,12 +24,10 @@ def cek_angka(nilai, nama, boleh_nol=False):
         raise InputTidakValidError(f"{nama} harus lebih dari 0.")
     return nilai
 
-
 @dataclass
 class Kategori:
     nama: str
     wajib: bool = False
-
 
 KATEGORI_PEMASUKAN = Kategori("Pemasukan")
 DAFTAR_KATEGORI = [
@@ -44,7 +39,6 @@ DAFTAR_KATEGORI = [
     Kategori("Tagihan", True),
     Kategori("Sewa/Kos", True),
 ]
-
 
 class Transaksi(ABC):
     jenis = ""
@@ -87,13 +81,11 @@ class Transaksi(ABC):
             "catatan": self.catatan,
         }
 
-
 class Pemasukan(Transaksi):
     jenis = "pemasukan"
 
     def dampak_saldo(self):
         return self.jumlah
-
 
 class Pengeluaran(Transaksi):
     jenis = "pengeluaran"
@@ -101,14 +93,12 @@ class Pengeluaran(Transaksi):
     def dampak_saldo(self):
         return -self.jumlah
 
-
 def buat_transaksi(jenis, jumlah, tanggal, kategori, catatan=""):
     if jenis == "pemasukan":
         return Pemasukan(jumlah, tanggal, kategori, catatan)
     if jenis == "pengeluaran":
         return Pengeluaran(jumlah, tanggal, kategori, catatan)
     raise InputTidakValidError(f"Jenis transaksi '{jenis}' tidak dikenal.")
-
 
 @dataclass
 class PeriodeAnggaran:
@@ -127,7 +117,6 @@ class PeriodeAnggaran:
         return self.mulai <= tanggal <= self.selesai
 
     def tanggal_acuan(self, tanggal):
-        # Tanggal di luar periode digeser ke awal atau akhir periode.
         if tanggal < self.mulai:
             return self.mulai
         if tanggal > self.selesai:
@@ -138,11 +127,9 @@ class PeriodeAnggaran:
         return (self.tanggal_acuan(tanggal) - self.mulai).days + 1
 
     def sisa_hari(self, tanggal):
-        # Hari ini ikut dihitung karena uangnya masih bisa dipakai hari ini.
         if tanggal > self.selesai:
             return 0
         return (self.selesai - self.tanggal_acuan(tanggal)).days + 1
-
 
 class Dompet:
     def __init__(self, periode):
