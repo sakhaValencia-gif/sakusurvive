@@ -10,12 +10,12 @@ from .penyimpanan import EksporCSV
 from .prediksi import AnalisisPengeluaran, RataRata, RataRataBerbobot, SimulasiSkenario
 from .rekomendasi import AlokasiAnggaran, EvaluasiPembelian, MasakVsBeli
 
-UNGU = "#7E62B8"        # utama: tombol, tab aktif (cukup gelap untuk teks putih)
+UNGU = "#7E62B8"        # utama: tombol, tab aktif
 UNGU_TUA ="#684FA0"    # saat di-hover
 PINK = "#F2A9C0"        # aksen: progress bar
 KRIM = "#FAF3E3"        # base: latar jendela & tab
 KARTU = "#FFFCF5"       # kartu, krem lebih terang
-ABU = "#6B6275"         # teks label (abu hangat)
+ABU = "#6B6275"         # teks label
 GARIS = "#E9DFD0"       # garis pinggir kartu
 ABU_MUDA = "#F6E4EB"    # pink pucat: dropdown & latar progress bar
 WARNA_STATUS = {"Aman": "#0E7A5F", "Waspada": "#B45309", "Kritis": "#C62828"}
@@ -27,16 +27,13 @@ PESAN_STATUS = {
 
 ctk.set_appearance_mode("light")
 
-
 def baca_angka(teks, nama, boleh_nol=False):
-    # Titik dibuang supaya "15.000" terbaca 15000.
     teks = teks.strip().replace(".", "")
     if teks == "" and boleh_nol:
         return 0
     if not teks.isdigit():
         raise InputTidakValidError(f"{nama} harus berupa angka tanpa tanda minus.")
     return cek_angka(int(teks), nama, boleh_nol)
-
 
 def baca_persen(teks, nama):
     teks = teks.strip().replace(",", ".")
@@ -50,13 +47,11 @@ def baca_persen(teks, nama):
         raise InputTidakValidError(f"{nama} harus antara 0 dan 100.")
     return nilai
 
-
 def baca_tanggal(teks, nama="Tanggal"):
     try:
         return date.fromisoformat(teks.strip())
     except ValueError:
         raise InputTidakValidError(f"{nama} harus berformat TTTT-BB-HH, contoh 2026-12-01.")
-
 
 def buat_isian(induk, label, petunjuk="", isi=""):
     ctk.CTkLabel(induk, text=label, text_color=ABU).pack(anchor="w", pady=(8, 0))
@@ -66,11 +61,9 @@ def buat_isian(induk, label, petunjuk="", isi=""):
         entry.insert(0, isi)
     return entry
 
-
 def buat_tombol(induk, teks, perintah):
     return ctk.CTkButton(induk, text=teks, command=perintah, height=36,
                          fg_color=UNGU, hover_color=UNGU_TUA)
-
 
 class AplikasiSakuSurvive(ctk.CTk):
     def __init__(self, dompet, prediktor, penyimpanan):
@@ -108,8 +101,7 @@ class AplikasiSakuSurvive(ctk.CTk):
             raise InputTidakValidError("Atur periode anggaran terlebih dahulu.")
         return self.__dompet
 
-    # Tab Dasbor
-
+    #dasbor
     def buat_tab_dasbor(self, tab):
         atas = ctk.CTkFrame(tab, fg_color=KARTU, border_width=1, border_color=GARIS)
         atas.pack(fill="x", pady=(4, 12))
@@ -280,8 +272,7 @@ class AplikasiSakuSurvive(ctk.CTk):
         buat_tombol(isi, "Simpan", simpan).pack(fill="x", pady=(16, 0))
         jendela.after(200, jendela.grab_set)
 
-    # Tab Transaksi
-
+    #transaksi
     def buat_tab_transaksi(self, tab):
         form = ctk.CTkFrame(tab, fg_color=KARTU, border_width=1, border_color=GARIS, width=300)
         form.pack(side="left", fill="y", padx=(0, 12), pady=4)
@@ -345,7 +336,6 @@ class AplikasiSakuSurvive(ctk.CTk):
         raise InputTidakValidError("Pilih kategori terlebih dahulu.")
 
     def isi_tabel_transaksi(self):
-        # Transaksi terbaru di atas. iid diisi indeks asli supaya hapus tetap tepat.
         daftar = list(enumerate(self.__dompet.daftar_transaksi))
         daftar.sort(key=lambda item: item[1].tanggal, reverse=True)
         for indeks, t in daftar:
@@ -382,8 +372,7 @@ class AplikasiSakuSurvive(ctk.CTk):
         except SakuSurviveError as e:
             self.tampilkan_error(e)
 
-    # Tab Simulasi
-
+    #simulasi
     def buat_tab_simulasi(self, tab):
         form = ctk.CTkFrame(tab, fg_color=KARTU, border_width=1, border_color=GARIS, width=320)
         form.pack(side="left", fill="y", padx=(0, 12), pady=4)
@@ -438,8 +427,7 @@ class AplikasiSakuSurvive(ctk.CTk):
                 self.__hasil_simulasi[baris][kolom].configure(text=nilai[baris], text_color="black")
             self.__hasil_simulasi[4][kolom].configure(text_color=WARNA_STATUS[h.status])
 
-    # Tab Asisten Pengeluaran
-
+    #ssisten pengeluaran
     def buat_kotak_asisten(self, tab, judul, keterangan):
         kotak = ctk.CTkFrame(tab, fg_color=KARTU, border_width=1, border_color=GARIS)
         kotak.pack(side="left", fill="both", expand=True, padx=4, pady=4)
