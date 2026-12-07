@@ -10,11 +10,14 @@ from .penyimpanan import EksporCSV
 from .prediksi import AnalisisPengeluaran, RataRata, RataRataBerbobot, SimulasiSkenario
 from .rekomendasi import AlokasiAnggaran, EvaluasiPembelian, MasakVsBeli
 
-HIJAU = "#0E7A5F"
-HIJAU_TUA = "#0A604B"
-ABU = "#5B6676"
-GARIS = "#DDE2E8"
-ABU_MUDA = "#EEF1F4"
+UNGU = "#7E62B8"        # utama: tombol, tab aktif (cukup gelap untuk teks putih)
+UNGU_TUA ="#684FA0"    # saat di-hover
+PINK = "#F2A9C0"        # aksen: progress bar
+KRIM = "#FAF3E3"        # base: latar jendela & tab
+KARTU = "#FFFCF5"       # kartu, krem lebih terang
+ABU = "#6B6275"         # teks label (abu hangat)
+GARIS = "#E9DFD0"       # garis pinggir kartu
+ABU_MUDA = "#F6E4EB"    # pink pucat: dropdown & latar progress bar
 WARNA_STATUS = {"Aman": "#0E7A5F", "Waspada": "#B45309", "Kritis": "#C62828"}
 PESAN_STATUS = {
     "Aman": "Kalau pola belanjamu tetap, uangnya cukup sampai akhir periode.",
@@ -66,7 +69,7 @@ def buat_isian(induk, label, petunjuk="", isi=""):
 
 def buat_tombol(induk, teks, perintah):
     return ctk.CTkButton(induk, text=teks, command=perintah, height=36,
-                         fg_color=HIJAU, hover_color=HIJAU_TUA)
+                         fg_color=UNGU, hover_color=UNGU_TUA)
 
 
 class AplikasiSakuSurvive(ctk.CTk):
@@ -74,6 +77,7 @@ class AplikasiSakuSurvive(ctk.CTk):
         super().__init__()
         self.title("SakuSurvive")
         self.geometry("1100x700")
+        self.configure(fg_color=KRIM)
 
         self.__dompet = dompet
         self.__prediktor = prediktor
@@ -83,8 +87,9 @@ class AplikasiSakuSurvive(ctk.CTk):
         self.__ekspor = EksporCSV()
         self.__daftar_metode = {"Rata-rata": RataRata(), "Rata-rata berbobot": RataRataBerbobot()}
 
-        self.__tab = ctk.CTkTabview(self, segmented_button_selected_color=HIJAU,
-                                    segmented_button_selected_hover_color=HIJAU_TUA)
+        self.__tab = ctk.CTkTabview(self, fg_color=KRIM,
+                                    segmented_button_selected_color=UNGU,
+                                    segmented_button_selected_hover_color=UNGU_TUA)
         self.__tab.pack(fill="both", expand=True, padx=16, pady=(4, 16))
         self.buat_tab_dasbor(self.__tab.add("Dasbor"))
         self.buat_tab_transaksi(self.__tab.add("Transaksi"))
@@ -106,7 +111,7 @@ class AplikasiSakuSurvive(ctk.CTk):
     # Tab Dasbor
 
     def buat_tab_dasbor(self, tab):
-        atas = ctk.CTkFrame(tab, fg_color="white", border_width=1, border_color=GARIS)
+        atas = ctk.CTkFrame(tab, fg_color=KARTU, border_width=1, border_color=GARIS)
         atas.pack(fill="x", pady=(4, 12))
 
         kiri = ctk.CTkFrame(atas, fg_color="transparent")
@@ -125,7 +130,7 @@ class AplikasiSakuSurvive(ctk.CTk):
         kanan.pack(side="right", padx=24, pady=20, anchor="n")
         buat_tombol(kanan, "Atur Periode", self.atur_periode).pack(fill="x")
         ctk.CTkButton(kanan, text="Ekspor CSV", command=self.ekspor_csv, height=36,
-                      fg_color="white", text_color="black", border_width=1, border_color=GARIS,
+                      fg_color=KARTU, text_color="black", border_width=1, border_color=GARIS,
                       hover_color="#F1F3F6").pack(fill="x", pady=(8, 0))
         ctk.CTkLabel(kanan, text="Metode prediksi", text_color=ABU).pack(anchor="w", pady=(12, 0))
         self.__pilih_metode = ctk.CTkOptionMenu(kanan, values=list(self.__daftar_metode),
@@ -137,7 +142,7 @@ class AplikasiSakuSurvive(ctk.CTk):
         bawah = ctk.CTkFrame(tab, fg_color="transparent")
         bawah.pack(fill="both", expand=True)
 
-        ringkasan = ctk.CTkFrame(bawah, fg_color="white", border_width=1, border_color=GARIS, width=360)
+        ringkasan = ctk.CTkFrame(bawah, fg_color=KARTU, border_width=1, border_color=GARIS, width=360)
         ringkasan.pack(side="left", fill="y", padx=(0, 12))
         ringkasan.pack_propagate(False)
         ctk.CTkLabel(ringkasan, text="Ringkasan", font=ctk.CTkFont(size=16, weight="bold")).pack(
@@ -155,11 +160,11 @@ class AplikasiSakuSurvive(ctk.CTk):
                                      "karena sudah ditutup dana cadangan.",
                      text_color=ABU, wraplength=310, justify="left").pack(anchor="w", padx=20, pady=12)
 
-        kategori = ctk.CTkFrame(bawah, fg_color="white", border_width=1, border_color=GARIS)
+        kategori = ctk.CTkFrame(bawah, fg_color=KARTU, border_width=1, border_color=GARIS)
         kategori.pack(side="left", fill="both", expand=True)
         ctk.CTkLabel(kategori, text="Uangmu habis untuk apa?",
                      font=ctk.CTkFont(size=16, weight="bold")).pack(anchor="w", padx=20, pady=(16, 4))
-        self.__daftar_kategori = ctk.CTkScrollableFrame(kategori, fg_color="white",
+        self.__daftar_kategori = ctk.CTkScrollableFrame(kategori, fg_color=KARTU,
                                                          scrollbar_button_color=GARIS)
         self.__daftar_kategori.pack(fill="both", expand=True, padx=8, pady=(0, 8))
 
@@ -208,7 +213,7 @@ class AplikasiSakuSurvive(ctk.CTk):
             baris.pack(fill="x", padx=10, pady=6)
             ctk.CTkLabel(baris, text=nama).pack(side="left")
             ctk.CTkLabel(baris, text=f"{format_rupiah(nilai)}  ({persen[nama]:.0f}%)").pack(side="right")
-            batang = ctk.CTkProgressBar(self.__daftar_kategori, progress_color=HIJAU, fg_color=ABU_MUDA, height=8)
+            batang = ctk.CTkProgressBar(self.__daftar_kategori, progress_color=PINK, fg_color=ABU_MUDA, height=8)
             batang.pack(fill="x", padx=10)
             batang.set(persen[nama] / 100)
 
@@ -278,7 +283,7 @@ class AplikasiSakuSurvive(ctk.CTk):
     # Tab Transaksi
 
     def buat_tab_transaksi(self, tab):
-        form = ctk.CTkFrame(tab, fg_color="white", border_width=1, border_color=GARIS, width=300)
+        form = ctk.CTkFrame(tab, fg_color=KARTU, border_width=1, border_color=GARIS, width=300)
         form.pack(side="left", fill="y", padx=(0, 12), pady=4)
         form.pack_propagate(False)
         isi = ctk.CTkFrame(form, fg_color="transparent")
@@ -286,8 +291,8 @@ class AplikasiSakuSurvive(ctk.CTk):
 
         ctk.CTkLabel(isi, text="Catat transaksi", font=ctk.CTkFont(size=16, weight="bold")).pack(anchor="w")
         self.__pilih_jenis = ctk.CTkSegmentedButton(isi, values=["Pengeluaran", "Pemasukan"],
-                                                    command=self.ganti_jenis, selected_color=HIJAU,
-                                                    selected_hover_color=HIJAU_TUA)
+                                                    command=self.ganti_jenis, selected_color=UNGU,
+                                                    selected_hover_color=UNGU_TUA)
         self.__pilih_jenis.set("Pengeluaran")
         self.__pilih_jenis.pack(fill="x", pady=(10, 0))
         self.__entry_jumlah = buat_isian(isi, "Jumlah (Rp)", "contoh 15.000")
@@ -301,13 +306,13 @@ class AplikasiSakuSurvive(ctk.CTk):
         buat_tombol(isi, "Simpan Transaksi", self.simpan_transaksi).pack(fill="x", pady=(16, 0))
         self.ganti_jenis("Pengeluaran")
 
-        daftar = ctk.CTkFrame(tab, fg_color="white", border_width=1, border_color=GARIS)
+        daftar = ctk.CTkFrame(tab, fg_color=KARTU, border_width=1, border_color=GARIS)
         daftar.pack(side="left", fill="both", expand=True, pady=4)
         atas = ctk.CTkFrame(daftar, fg_color="transparent")
         atas.pack(fill="x", padx=16, pady=(12, 8))
         ctk.CTkLabel(atas, text="Riwayat transaksi", font=ctk.CTkFont(size=16, weight="bold")).pack(side="left")
         ctk.CTkButton(atas, text="Hapus yang dipilih", command=self.hapus_transaksi, width=140,
-                      fg_color="white", text_color="#C62828", border_width=1,
+                      fg_color=KARTU, text_color="#C62828", border_width=1,
                       border_color="#E8B4B4", hover_color="#FBEAEA").pack(side="right")
 
         style = ttk.Style()
@@ -380,7 +385,7 @@ class AplikasiSakuSurvive(ctk.CTk):
     # Tab Simulasi
 
     def buat_tab_simulasi(self, tab):
-        form = ctk.CTkFrame(tab, fg_color="white", border_width=1, border_color=GARIS, width=320)
+        form = ctk.CTkFrame(tab, fg_color=KARTU, border_width=1, border_color=GARIS, width=320)
         form.pack(side="left", fill="y", padx=(0, 12), pady=4)
         form.pack_propagate(False)
         isi = ctk.CTkFrame(form, fg_color="transparent")
@@ -392,7 +397,7 @@ class AplikasiSakuSurvive(ctk.CTk):
         self.__entry_masuk = buat_isian(isi, "Pemasukan tambahan (Rp)", "contoh 100.000")
         buat_tombol(isi, "Simulasikan", self.jalankan_simulasi).pack(fill="x", pady=(16, 0))
 
-        hasil = ctk.CTkFrame(tab, fg_color="white", border_width=1, border_color=GARIS)
+        hasil = ctk.CTkFrame(tab, fg_color=KARTU, border_width=1, border_color=GARIS)
         hasil.pack(side="left", fill="x", expand=True, anchor="n", pady=4)
         tabel = ctk.CTkFrame(hasil, fg_color="transparent")
         tabel.pack(fill="x", padx=20, pady=16)
@@ -436,7 +441,7 @@ class AplikasiSakuSurvive(ctk.CTk):
     # Tab Asisten Pengeluaran
 
     def buat_kotak_asisten(self, tab, judul, keterangan):
-        kotak = ctk.CTkFrame(tab, fg_color="white", border_width=1, border_color=GARIS)
+        kotak = ctk.CTkFrame(tab, fg_color=KARTU, border_width=1, border_color=GARIS)
         kotak.pack(side="left", fill="both", expand=True, padx=4, pady=4)
         isi = ctk.CTkFrame(kotak, fg_color="transparent")
         isi.pack(fill="both", expand=True, padx=16, pady=16)
