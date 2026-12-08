@@ -47,6 +47,5 @@ class TestModel(unittest.TestCase):
         self.assertEqual(format_rupiah(1500000), "Rp1.500.000")
         self.assertEqual(format_rupiah(-2500), "-Rp2.500")
 
-
 if __name__ == "__main__":
     unittest.main()
