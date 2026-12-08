@@ -45,3 +45,8 @@ Data tersimpan otomatis di `data/sakusurvive.json`. Kalau file itu rusak, aplika
 
 ## Penggunaan AI
 Digunakan untuk brainstorming
+
+## Kontribusi Anggota Kelompok
+1. Nadhif Dafa Aditra : mengerjakan modul financial management, meliputi model.py, penyimpanan.py, errors.py, tab Transaksi, bagian Dasbor, serta test_model.py
+2. Azzahra Regita Cahyani : mengerjakan modul prediction and simulation, meliputi prediksi.py, tab Simulasi, status pada Dasbor, serta test_prediksi.py
+3. Muhammad Sakha Valencia : mengerjakan modul spending assistant, meliputi rekomendasi.py, tab Asisten Pengeluaran, serta test_rekomendasi_penyimpanan.py
