@@ -62,7 +62,7 @@ class PenyimpananJSON(PenyimpananData):
                 kategori = Kategori(item["kategori"], item["wajib"])
                 dompet.tambah(buat_transaksi(item["jenis"], item["jumlah"],
                                              date.fromisoformat(item["tanggal"]),
-                                             kategori, item["catatan"]))
+                                             kategori, item.get("catatan", "")))
             return dompet
         except (ValueError, KeyError, TypeError, SakuSurviveError):
             raise DataRusakError(f"File {self.__path.name} rusak atau formatnya tidak sesuai.")
