@@ -43,6 +43,16 @@ class TestModel(unittest.TestCase):
         with self.assertRaises(AttributeError):
             t.jumlah = 5
 
+    def test_keterangan_otomatis_jika_catatan_kosong(self):
+        pengeluaran = Pengeluaran(10_000, date(2026, 12, 1), MAKAN)
+        pemasukan = Pemasukan(100_000, date(2026, 12, 2), Kategori("Pemasukan"))
+        self.assertEqual(pengeluaran.catatan, "Pengeluaran untuk Makan")
+        self.assertEqual(pemasukan.catatan, "Pemasukan diterima")
+
+    def test_keterangan_manual_tetap_dipertahankan(self):
+        transaksi = Pengeluaran(10_000, date(2026, 12, 1), MAKAN, "Makan siang di kantin")
+        self.assertEqual(transaksi.catatan, "Makan siang di kantin")
+
     def test_format_rupiah(self):
         self.assertEqual(format_rupiah(1500000), "Rp1.500.000")
         self.assertEqual(format_rupiah(-2500), "-Rp2.500")
