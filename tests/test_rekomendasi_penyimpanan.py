@@ -1,4 +1,5 @@
 import csv
+import json
 import tempfile
 import unittest
 from datetime import date
@@ -63,6 +64,36 @@ class TestPenyimpanan(unittest.TestCase):
         penyimpanan = PenyimpananJSON(self.path)
         with self.assertRaises(DataRusakError):
             penyimpanan.muat()
+
+    def test_keterangan_otomatis_tetap_tersimpan_dan_muncul_setelah_dimuat(self):
+        penyimpanan = PenyimpananJSON(self.path)
+        periode = PeriodeAnggaran(date(2026, 12, 1), date(2026, 12, 31), 500_000, 50_000)
+        dompet = Dompet(periode)
+        dompet.tambah(Pengeluaran(25_000, date(2026, 12, 15), Kategori("Makan")))
+        penyimpanan.simpan(dompet)
+        hasil = penyimpanan.muat()
+        self.assertEqual(len(hasil.daftar_transaksi), 1)
+        self.assertEqual(hasil.daftar_transaksi[0].catatan, "Pengeluaran untuk Makan")
+
+    def test_file_lama_tanpa_keterangan_tetap_dapat_dimuat(self):
+        data_lama = {
+            "periode": {
+                "mulai": "2026-12-01",
+                "selesai": "2026-12-31",
+                "saldo_awal": 500000,
+                "dana_cadangan": 50000,
+            },
+            "transaksi": [{
+                "jenis": "pengeluaran",
+                "jumlah": 15000,
+                "tanggal": "2026-12-02",
+                "kategori": "Makan",
+                "wajib": False,
+            }],
+        }
+        self.path.write_text(json.dumps(data_lama), encoding="utf-8")
+        hasil = PenyimpananJSON(self.path).muat()
+        self.assertEqual(hasil.daftar_transaksi[0].catatan, "Pengeluaran untuk Makan")
 
     def test_ekspor_csv(self):
         path = Path(self.folder.name) / "transaksi.csv"
