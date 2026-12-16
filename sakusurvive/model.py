@@ -49,7 +49,13 @@ class Transaksi(ABC):
         self.__jumlah = cek_angka(jumlah, "Jumlah")
         self.__tanggal = tanggal
         self.__kategori = kategori
-        self.__catatan = catatan.strip()
+        keterangan = str(catatan or "").strip()
+        if not keterangan:
+            if self.jenis == "pemasukan":
+                keterangan = "Pemasukan diterima"
+            else:
+                keterangan = f"Pengeluaran untuk {kategori.nama}"
+        self.__catatan = keterangan
 
     @property
     def jumlah(self):
